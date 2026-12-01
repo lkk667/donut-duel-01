@@ -11,13 +11,19 @@ Tips: (1) Hold the oil at 175°C, cooler oil soaks in and turns donuts greasy. (
 TOP = 1000
 
 
-def main():
-    body = RECIPE.strip()
+def check_gate(text, limit):
+    """Return stripped text, rejecting empty or over-limit entries."""
+    body = text.strip()
     if not body:
         raise SystemExit("recipe is only white space; the gate requires text")
     total = len(body)
-    if total < 1 or total > TOP:
-        raise SystemExit(f"recipe is {total} chars; the gate allows 1-{TOP}")
+    if total < 1 or total > limit:
+        raise SystemExit(f"recipe is {total} chars; the gate allows 1-{limit}")
+    return body
+
+
+def main():
+    body = check_gate(RECIPE, TOP)
     path = Path("/output/entry.txt")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(body, encoding="utf-8")
